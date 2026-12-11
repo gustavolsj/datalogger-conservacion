@@ -102,7 +102,7 @@ La TTGO T‑Display necesita un **driver USB–Serial** para que la computadora 
 ![Puerto COM](../imagenes/guia_win/4.1_win.jpg)
 
 1. **Descarga Driver**
-   - Selecciona la opción que dice CP210x VCP Windows [CP210x VCP Drivers – Silicon Labs](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers)
+   - Ve a la sección Downloads y descarga el archivo que dice CP210x VCP Windows [CP210x VCP Drivers – Silicon Labs](https://www.silabs.com/documents/public/software/CP210x_VCP_Windows.zip)
 
 2. **Instala el Driver**
    - Descomprime la carpeta y ejecuta el archivo .exe que corresponda a tu sistema operativo, sigue las indicaciones de instalacón.
