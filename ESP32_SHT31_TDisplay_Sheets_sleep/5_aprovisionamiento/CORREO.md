@@ -1,6 +1,8 @@
 # Guía de configuración del datalogger
 
-Bienvenido al proyecto dataloggers_abiertos, este correo es para compartirte el documento de Google Sheets donde se almacenaran las medciones de tu nuevo datalogger, así como la a URL de Apps Script donde podras ver los datos en tiempo real de forma más sencilla , por favor conservalo y tenlo a la mano para realizar los siguientes pasos.
+Bienvenido al proyecto dataloggers_abiertos, este correo es para compartirte el documento de Google Sheets donde se almacenaran las medciones de tu nuevo datalogger, así como la a URL de Apps Script donde podras ver los datos en tiempo real de forma más sencilla , por favor conservalo y tenlo a la mano junto con los datos de tu red wifi para que puedas realizar los siguientes pasos.
+
+URL de Apps Script:
 
 ## Configuración inicial
 
