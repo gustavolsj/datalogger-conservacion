@@ -9,3 +9,9 @@ imagenes/otras
 output/
 build/
 .vscode/
+
+# Configuración local y credenciales de clasp
+.clasp.json
+.clasprc.json
+client_secret*.json
+Instrucciones_clasp.md

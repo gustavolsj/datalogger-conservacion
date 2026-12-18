@@ -1,0 +1,66 @@
+name: Sincronizar Apps Script
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apps-script
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar la rama
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "Ejecuta este workflow desde la rama master."
+          exit 1
+
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar clasp
+        run: npm install --global @google/clasp@3.4.1
+
+      - name: Preparar configuración y credenciales
+        working-directory: ESP32_SHT31_TDisplay_Sheets_sleep/5_aprovisionamiento/AppScript
+        env:
+          CLASP_SCRIPT_ID: ${{ vars.CLASP_SCRIPT_ID }}
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const os = require('node:os');
+          const path = require('node:path');
+          const scriptId = process.env.CLASP_SCRIPT_ID;
+          if (!scriptId || !/^[A-Za-z0-9_-]+$/.test(scriptId)) {
+            throw new Error('Configura la variable CLASP_SCRIPT_ID con el ID del proyecto.');
+          }
+          let credentials;
+          try {
+            credentials = JSON.parse(process.env.CLASPRC_JSON || '');
+          } catch {
+            throw new Error('El secreto CLASPRC_JSON falta o no es JSON válido.');
+          }
+          if (!credentials?.tokens?.default?.refresh_token) {
+            throw new Error('CLASPRC_JSON debe contener credenciales de clasp con refresh token para el usuario default.');
+          }
+          if (!fs.existsSync('appsscript.json')) {
+            throw new Error('Falta el manifiesto appsscript.json.');
+          }
+          fs.writeFileSync(path.join(os.homedir(), '.clasprc.json'), JSON.stringify(credentials), { mode: 0o600 });
+          fs.writeFileSync('.clasp.json', JSON.stringify({ scriptId }), { mode: 0o600 });
+          NODE
+
+      - name: Enviar el código a Apps Script
+        working-directory: ESP32_SHT31_TDisplay_Sheets_sleep/5_aprovisionamiento/AppScript
+        run: clasp push --force
